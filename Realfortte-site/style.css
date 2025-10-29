@@ -1,0 +1,300 @@
+/* ================================
+   Real Fortte – Mudas de Café
+   Website Stylesheet
+   ================================ */
+
+:root {
+    --verde-escuro: #002b00;
+    --verde-claro: #a4d65e;
+    --branco: #ffffff;
+    --cinza: #e6e6e6;
+    --cinza-escuro: #222;
+    --fonte: "Inter", Arial, sans-serif;
+}
+
+body {
+    font-family: var(--fonte);
+    margin: 0;
+    padding: 0;
+    background-color: var(--verde-escuro);
+    color: var(--branco);
+}
+
+/* Header & Navbar */
+header {
+    background-color: rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.logo img {
+    height: 45px;
+    border-radius: 6px;
+}
+
+.logo h1 {
+    font-size: 1.2rem;
+    color: var(--verde-claro);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--branco);
+    font-weight: 500;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+    background-color: var(--verde-claro);
+    color: var(--verde-escuro);
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.3));
+}
+
+.hero-text h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+}
+
+.btn {
+    background-color: var(--verde-claro);
+    border: none;
+    color: var(--verde-escuro);
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background-color: #b8eb70;
+}
+
+/* Features */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+    text-align: center;
+    background: rgba(255,255,255,0.03);
+}
+
+.feature {
+    background: rgba(255,255,255,0.04);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+/* Products Page */
+.products {
+    padding: 2rem;
+    text-align: center;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.product-card {
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 1rem;
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+}
+
+.product-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product-card h3 {
+    margin-top: 0.8rem;
+    color: var(--verde-claro);
+}
+
+/* Cart Page */
+.cart {
+    padding: 2rem;
+    text-align: center;
+}
+
+.cart-item {
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.cart-item h3 {
+    margin: 0.3rem 0;
+    color: var(--verde-claro);
+}
+
+.cart-summary {
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    padding: 1rem;
+    display: inline-block;
+    margin-top: 1rem;
+}
+
+.qty-input {
+    width: 60px;
+    padding: 0.3rem;
+    text-align: center;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+    color: var(--branco);
+}
+
+/* Contact Page */
+.contact {
+    padding: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.contact-info {
+    background: rgba(255,255,255,0.04);
+    padding: 1rem;
+    border-radius: 10px;
+}
+
+.contact-info a {
+    color: var(--verde-claro);
+    text-decoration: none;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+form label {
+    display: block;
+    margin-top: 0.8rem;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 0.6rem;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+    color: var(--branco);
+    margin-top: 0.3rem;
+}
+
+/* Admin */
+.admin {
+    padding: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.admin-form {
+    background: rgba(255,255,255,0.04);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.admin-form label {
+    display: block;
+    margin-top: 0.8rem;
+}
+
+.admin-form input {
+    width: 100%;
+    padding: 0.5rem;
+    margin-top: 0.3rem;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.1);
+    color: var(--branco);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background-color: rgba(0, 0, 0, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 0.9rem;
+    color: var(--cinza);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}

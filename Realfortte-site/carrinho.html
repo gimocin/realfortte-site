@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Real Fortte</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="script.js"></script>
+    <link rel="icon" href="images/logo.png" type="image/png">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <img src="images/logo.png" alt="Logo Real Fortte">
+                <h1>Real Fortte</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Início</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="produtos.html">Produtos</a></li>
+                <li><a href="carrinho.html" class="active">Carrinho</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="cart">
+        <h2>Seu Carrinho</h2>
+        <div id="cart-items"></div>
+        <div class="cart-summary">
+            <p><strong>Total:</strong> R$ <span id="cart-total">0,00</span></p>
+            <button class="btn" id="clear-cart">Esvaziar Carrinho</button>
+            <button class="btn" id="send-whatsapp">Enviar Pedido via WhatsApp</button>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Real Fortte - Mudas de Café | Todos os direitos reservados</p>
+        <p>📞 (32) 9 8424-9566 | ✉️ contato@realfortte.com.br</p>
+    </footer>
+
+    <script>
+        const phone = "5532984249566"; // número do WhatsApp
+        const cartContainer = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        const clearCartBtn = document.getElementById('clear-cart');
+        const sendBtn = document.getElementById('send-whatsapp');
+
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cartContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<p>Seu carrinho está vazio.</p>';
+                cartTotal.textContent = '0,00';
+                return;
+            }
+
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                const div = document.createElement('div');
+                div.classList.add('cart-item');
+                div.innerHTML = `
+                    <h3>${item.name}</h3>
+                    <p>R$ ${item.price.toFixed(2)} x 
+                    <input type="number" min="1" value="${item.quantity}" data-index="${index}" class="qty-input"> 
+                    = R$ ${(item.price * item.quantity).toFixed(2)}</p>
+                    <button class="btn remove-item" data-index="${index}">Remover</button>
+                `;
+                cartContainer.appendChild(div);
+            });
+
+            cartTotal.textContent = total.toFixed(2).replace('.', ',');
+        }
+
+        cartContainer.addEventListener('input', (e) => {
+            if (e.target.classList.contains('qty-input')) {
+                const index = e.target.dataset.index;
+                const newQty = parseInt(e.target.value);
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                cart[index].quantity = newQty;
+                localStorage.setItem('cart', JSON.stringify(cart));
+                loadCart();
+            }
+        });
+
+        cartContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('remove-item')) {
+                const index = e.target.dataset.index;
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                cart.splice(index, 1);
+                localStorage.setItem('cart', JSON.stringify(cart));
+                loadCart();
+            }
+        });
+
+        clearCartBtn.addEventListener('click', () => {
+            localStorage.removeItem('cart');
+            loadCart();
+        });
+
+        sendBtn.addEventListener('click', () => {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart.length === 0) {
+                alert("Seu carrinho está vazio!");
+                return;
+            }
+
+            let message = "🛒 *Pedido Real Fortte - Mudas de Café*%0A%0A";
+            cart.forEach(item => {
+                message += `• ${item.name} - ${item.quantity}x R$${item.price.toFixed(2)}%0A`;
+            });
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            message += `%0A*Total:* R$ ${total.toFixed(2)}%0A%0A`;
+            message += "Por favor, envie seu nome e endereço para finalizarmos o pedido.";
+
+            const whatsappUrl = `https://wa.me/${phone}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        });
+
+        loadCart();
+    </script>
+</body>
+</html>
